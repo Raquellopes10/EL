@@ -1,0 +1,43 @@
+
+<div class="chat-container">
+
+  <div class="messages">
+
+    <div
+      *ngFor="let message of messages"
+      class="message"
+      [ngClass]="message.sender"
+    >
+
+      <strong>
+        {{ message.sender === 'user' ? 'Raquel' : 'EL' }}
+      </strong>
+
+      <p>
+        {{ message.text }}
+      </p>
+
+    </div>
+
+    <div *ngIf="loading" class="loading">
+      EL está pensando...
+    </div>
+
+  </div>
+
+  <div class="input-area">
+
+    <input
+      type="text"
+      [(ngModel)]="userMessage"
+      placeholder="Converse com a EL..."
+      (keyup.enter)="sendMessage()"
+    />
+
+    <button (click)="sendMessage()">
+      Enviar
+    </button>
+
+  </div>
+
+</div>
